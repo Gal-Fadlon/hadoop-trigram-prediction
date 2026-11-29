@@ -1,17 +1,35 @@
-# Trigram probability estimation with Hadoop
+# Ranking English word continuations with Hadoop
 
-Four MapReduce jobs turn English Google Books trigram counts into ranked continuations. Given two words, the final output groups candidate third words by the prefix and orders them by their estimated probability.
+Given two English words, produce a ranked list of observed third words from the Google Books trigram corpus. The input is a collection of yearly occurrence counts. The output is a reusable table of trigrams and scores. At 218.1 GB, putting every trigram into a single in-memory dictionary would defeat the purpose of the distributed computation.
 
-![Excerpt of the original ranked trigram output](assets/trigram-output.png)
+The statistical problem is most apparent for rare phrases. Seeing a phrase once says little about how often it will recur. Deleted estimation pools phrases with similar counts, measures how often members of each pool occur in the other half of the corpus, and uses that evidence to score a phrase.
 
-## Pipeline
+![Four Hadoop jobs and the change in reducer input records when map-side counts are combined](assets/architecture.svg)
 
-1. Filter input records, split counts between two held-out partitions and accumulate trigram frequencies.
-2. Aggregate the number of types in each frequency bin and their observed counts in the opposite partition.
-3. Join those sufficient statistics with trigrams to compute deleted-estimation scores.
-4. Partition by the two-word prefix and sort continuations by descending probability, breaking ties by the third word.
+## What crosses each shuffle
 
-The first two stages can combine records locally before the shuffle. In the original EMR experiment on the 218.1 GB corpus, the first reducer stage received **90.6 million** records with local aggregation, down from **4.49 billion**. Overall runtime fell from **243 to 212 minutes**. The source uses a randomized corpus split, so scores can vary across runs.
+| Job | Grouping key | What the reducer produces |
+| --- | --- | --- |
+| [1 · Count](src/main/java/Step1.java) | Trigram, plus a separate corpus-total key | Total occurrences and separate counts for the two random halves. A yearly input record and its entire occurrence count go into one half. |
+| [2 · Pool](src/main/java/Step2.java) | Half and frequency bin | Number of distinct trigrams in each bin and their summed occurrences in the opposite half. The job also passes on the trigram-to-frequency mapping. |
+| [3 · Score](src/main/java/Step3.java) | Frequency bin | Join the bin statistics with each member trigram to assign its deleted-estimation score. |
+| [4 · Rank](src/main/java/Step4.java) | Two-word prefix | Group continuations, sort by decreasing score and break ties by the third word. The supplied job uses one final reducer. |
+
+For a frequency bin, divide the two cross-half occurrence totals by the combined number of types and by the total retained corpus count. This gives a **joint trigram score**. Sorting within a prefix gives a next-word ranking. The output values need not sum to one within that prefix. The input filter checks the bundled English stop-word list, and the random half assignment makes exact scores run-dependent.
+
+For a concrete lookup, the historical corpus run scored **WHERE ARE THE** at 1.0134 × 10⁻⁷, **WHERE ARE YOU** at 8.7501 × 10⁻⁸ and **WHERE ARE WE** at 6.1409 × 10⁻⁸. The upper-case forms survive because the stop-word lookup is case-sensitive. Normalizing case before filtering would change which phrases enter the table.
+
+## Where local aggregation paid off
+
+| Recorded EMR measurement | Without combiners | With combiners in jobs 1 and 2 |
+| --- | ---: | ---: |
+| Job 1 reducer input records | 4,490,889,434 | 90,614,691 |
+| Job 2 reducer input records | 271,803,885 | 91,468,628 |
+| End-to-end runtime | 243 minutes | 212 minutes |
+
+Job 1 emits the same number of map records in both runs. Combining counts on the mapper side cuts the number reaching its reducers by **98.0%**. Jobs 3 and 4 still process the scored vocabulary, and the full run saves 31 minutes (12.8%). These counters measure records, so they cannot be read as byte totals.
+
+![Example trigram output from the corpus run](assets/trigram-output.png)
 
 ## Build and run
 

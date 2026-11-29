@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="337" viewBox="0 0 860 337" role="img" aria-labelledby="title desc"><title id="title">From yearly counts to ranked continuations</title><desc id="desc">Job boundaries change the grouping key from trigram to frequency bin and finally to a two-word prefix.</desc>
+<rect x="0" y="0" width="860" height="337" rx="0" fill="#fafaf6" stroke="none"/>
+<path d="M26,68 L834,68" fill="none" stroke="#c6d4d2" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="26" y="45" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="650" fill="#172d35" text-anchor="start">From yearly counts to ranked continuations</text>
+<text x="27" y="103" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#08685f" text-anchor="start">JOB 1</text>
+<rect x="27" y="115" width="182" height="76" rx="7" fill="#dceee6" stroke="none"/>
+<text x="118.0" y="152.0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="650" fill="#08685f" text-anchor="middle">Count</text>
+<text x="118.0" y="172.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#46616a" text-anchor="middle">trigram</text>
+<polyline points="209.00,151.00 229.00,151.00" fill="none" stroke="#08685f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none"/>
+<polygon points="229.00,151.00 221.00,147.00 221.00,155.00" fill="#08685f"/>
+<text x="234" y="103" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#08685f" text-anchor="start">JOB 2</text>
+<rect x="234" y="115" width="182" height="76" rx="7" fill="#dceee6" stroke="none"/>
+<text x="325.0" y="152.0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="650" fill="#08685f" text-anchor="middle">Pool</text>
+<text x="325.0" y="172.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#46616a" text-anchor="middle">half + count</text>
+<polyline points="416.00,151.00 436.00,151.00" fill="none" stroke="#08685f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none"/>
+<polygon points="436.00,151.00 428.00,147.00 428.00,155.00" fill="#08685f"/>
+<text x="441" y="103" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#08685f" text-anchor="start">JOB 3</text>
+<rect x="441" y="115" width="182" height="76" rx="7" fill="#e1ebf7" stroke="none"/>
+<text x="532.0" y="152.0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="650" fill="#28558a" text-anchor="middle">Join</text>
+<text x="532.0" y="172.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#46616a" text-anchor="middle">frequency bin</text>
+<polyline points="623.00,151.00 643.00,151.00" fill="none" stroke="#08685f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="none"/>
+<polygon points="643.00,151.00 635.00,147.00 635.00,155.00" fill="#08685f"/>
+<text x="648" y="103" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#08685f" text-anchor="start">JOB 4</text>
+<rect x="648" y="115" width="182" height="76" rx="7" fill="#e1ebf7" stroke="none"/>
+<text x="739.0" y="152.0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="650" fill="#28558a" text-anchor="middle">Rank</text>
+<text x="739.0" y="172.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#46616a" text-anchor="middle">two-word prefix</text>
+<path d="M26,211 L833,211" fill="none" stroke="#c6d4d2" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="27" y="239" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#08685f" text-anchor="start">JOB 1  /  RECORDS REACHING REDUCERS</text>
+<text x="27" y="267" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#172d35" text-anchor="start">Without combiner</text>
+<rect x="194" y="254" width="411" height="16" rx="2" fill="#e5eae8" stroke="none"/>
+<rect x="194" y="254" width="411" height="16" rx="2" fill="#28558a" stroke="none"/>
+<text x="622" y="267" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="650" fill="#28558a" text-anchor="start">4.49 billion</text>
+<text x="27" y="302" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#172d35" text-anchor="start">With combiner</text>
+<rect x="194" y="289" width="411" height="16" rx="2" fill="#e5eae8" stroke="none"/>
+<rect x="194" y="289" width="8.292931399967305" height="16" rx="2" fill="#08685f" stroke="none"/>
+<text x="622" y="302" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="650" fill="#08685f" text-anchor="start">90.6 million</text>
+</svg>
